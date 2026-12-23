@@ -1,6 +1,16 @@
-# SBOM vulnerability triage
+# SBOM Triage
 
 A Python portfolio project that turns a **CycloneDX JSON** inventory into an explainable investigation queue. OSV matches package versions; CVSS vectors describe severity; FIRST EPSS and CISA KEV enrich CVE aliases. A Streamlit dashboard and CSV, JSON and PDF exports make the evidence reviewable.
+
+[Read the demo walkthrough](REVIEW.md) · [Sample PDF](examples/demo-report/report.pdf) · [JSON evidence](examples/demo-report/report.json) · [Tests](https://github.com/sumant30s/sbom-triage/actions)
+
+## What the offline demo shows
+
+| Input | Queried | Skipped | Findings | Coverage |
+| --- | --- | --- | --- | --- |
+| 5 components | 4 | 1 | 4 | Partial |
+
+One firmware component has no usable package identity. The CLI still writes the reports and returns exit code `3` so an automated caller can flag the gap.
 
 **Educational decision support.** This is not a validated medical-device security system, a penetration test, or a patient-safety risk assessment. An unmatched component is not proven safe. The offline demo uses synthetic API responses and scores.
 
